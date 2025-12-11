@@ -1,0 +1,205 @@
+:root {
+    --primary: #1b5e20;
+    --secondary: #4caf50;
+    --accent: #ffeb3b;
+    --bg-light: #f4f6f8;
+    --text-dark: #2c3e50;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* شريط الأخبار */
+.breaking-news {
+    background-color: #333;
+    color: #fff;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--secondary);
+}
+.breaking-news span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 30s linear infinite;
+}
+@keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(100%, 0); } }
+
+/* الهيدر */
+header {
+    background: #fff;
+    padding: 20px 0;
+    border-bottom: 5px solid var(--primary);
+    background-image: radial-gradient(#e8f5e9 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+.header-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 10px;
+}
+.header-side {
+    width: 25%;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--primary);
+    border-top: 2px solid var(--secondary);
+    padding-top: 5px;
+}
+.header-center { width: 40%; text-align: center; }
+.newspaper-name {
+    font-size: 2.8rem; font-weight: 900; color: var(--primary);
+    text-shadow: 2px 2px 0px #cfd8dc; line-height: 1; margin-bottom: 5px;
+}
+.sub-title { font-size: 0.9rem; color: #666; letter-spacing: 1px; }
+
+/* الناف بار */
+nav {
+    background-color: var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.nav-container {
+    width: 92%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+}
+.nav-logo {
+    color: white; font-weight: bold; font-size: 1.1rem;
+    display: flex; align-items: center; gap: 10px;
+}
+/* تنسيق صورة اللوجو */
+.nav-logo img {
+    height: 45px;
+    width: auto;
+    vertical-align: middle;
+}
+
+.nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+.nav-links a {
+    color: white; text-decoration: none; padding: 10px 14px;
+    font-weight: 600; transition: 0.3s; font-size: 0.9rem; cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active {
+    background-color: rgba(255,255,255,0.1);
+    border-bottom-color: var(--accent);
+}
+.menu-toggle { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+/* التخطيط */
+.container {
+    width: 92%;
+    margin: 30px auto;
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+}
+
+/* السايد بار */
+aside .widget {
+    background: white; padding: 20px; border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 25px;
+    border-top: 4px solid var(--secondary);
+}
+aside h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+.person-month { text-align: center; }
+.person-month img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--secondary); margin-bottom: 10px; }
+.person-month h4 { color: var(--text-dark); margin-bottom: 5px; }
+
+/* البطاقات */
+.section-title {
+    font-size: 1.5rem; color: var(--primary); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+}
+.section-title::after { content: ''; flex: 1; height: 2px; background: #ddd; margin-right: 15px; }
+
+.cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+    animation: fadeIn 0.5s;
+}
+.news-card {
+    background: white; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: transform 0.3s;
+    cursor: pointer; border: 1px solid #eee; display: flex; flex-direction: column;
+}
+.news-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
+.card-img { height: 200px; background-size: cover; background-position: center; background-color: #ddd; }
+
+.card-content { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+.card-cat { color: var(--secondary); font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; }
+.card-title { font-size: 1.1rem; margin-bottom: 10px; color: var(--text-dark); line-height: 1.4; font-weight: 700; }
+.card-desc { font-size: 0.9rem; color: #666; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-footer { margin-top: auto; border-top: 1px solid #eee; padding-top: 10px; font-size: 0.8rem; color: #999; display: flex; justify-content: space-between; }
+
+/* عرض المقال */
+#article-view { display: none; background: white; border-radius: 10px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); animation: slideUp 0.5s; }
+.article-header h1 { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+.article-meta { color: #777; font-size: 0.9rem; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+
+.article-img-full { width: 100%; max-height: 500px; object-fit: cover; border-radius: 8px; margin-bottom: 25px; background-color: #eee; }
+
+.article-text { font-size: 1.1rem; line-height: 1.9; color: #333; text-align: justify; margin-bottom: 30px; white-space: pre-line; }
+
+/* التفاعل */
+.interaction-area { background: #f9f9f9; padding: 20px; border-radius: 8px; margin-top: 30px; }
+.like-btn { background: white; border: 1px solid #ddd; padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: 0.3s; color: #555; }
+.like-btn.liked { color: #e91e63; border-color: #e91e63; background: #fce4ec; }
+.comments-list { margin-top: 15px; max-height: 300px; overflow-y: auto; }
+.comment-item { background: white; padding: 10px; margin-bottom: 8px; border-radius: 5px; border-right: 3px solid var(--secondary); font-size: 0.9rem; }
+
+/* المعرض */
+#gallery-view { display: none; animation: fadeIn 0.5s; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+.gallery-item { height: 200px; border-radius: 8px; overflow: hidden; cursor: pointer; position: relative; background: #ddd; display: flex; align-items: center; justify-content: center; color: #777; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.6); color: white; padding: 5px; font-size: 0.8rem; text-align: center; }
+
+/* نموذج الاتصال */
+#contact-view { display: none; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+.contact-form button { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-size: 1rem; width: 100%; }
+.contact-form button:hover { background: #144a18; }
+
+/* الفوتر */
+footer { background-color: #263238; color: #eceff1; padding: 40px 0 20px; margin-top: 50px; }
+.footer-content { width: 90%; margin: auto; text-align: center; }
+.dev-credit { margin-top: 30px; border-top: 1px solid #546e7a; padding-top: 20px; font-size: 0.9rem; }
+.dev-credit span { color: var(--secondary); font-weight: bold; }
+
+@media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+    .nav-links { display: none; width: 100%; flex-direction: column; position: absolute; top: 100%; left: 0; background: var(--primary); padding: 10px; }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+    .header-container { flex-direction: column; gap: 10px; align-items: center; }
+    .header-side { width: 100%; border-top: none; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+    .header-center { width: 100%; order: -1; }
+    .newspaper-name { font-size: 2rem; }
+}
+
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes slideUp { from {transform:translateY(20px); opacity:0;} to {transform:translateY(0); opacity:1;} }

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="جريدة صوت الطفولة - أول منصة إعلامية إلكترونية رسمية لكلية التربية للطفولة المبكرة جامعة القاهرة.">
+    <meta name="keywords" content="طفولة مبكرة, جامعة القاهرة, تربية, جريدة طلابية">
+    <meta name="author" content="داليا شاهين">
+    
+    <meta property="og:title" content="جريدة صوت الطفولة - جامعة القاهرة">
+    <meta property="og:description" content="تابع أحدث أخبار ومقالات كلية التربية للطفولة المبكرة.">
+    <meta property="og:image" content="image/logo.png">
+    <meta property="og:url" content="https://childhood-journal.com">
+
+    <link rel="icon" type="image/png" href="image/logo.png">
+
+    <title>جريدة الطفولة - كلية التربية للطفولة المبكرة</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="breaking-news">
+        <span>
+            🔴 عاجل: عرض مسرحي متميز "نداء رقم ٤" يحصد الإعجاب &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 
+            🏆 نور عادل تصعد لبطولة الجمهورية للكاراتيه &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+            📢 ختام فعاليات مسابقة أفضل وسيلة تعليمية وتكريم الفائزين
+        </span>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="header-side">
+                رئيس مجلس الإدارة<br>
+                <span>أ.د/ عميد الكلية</span>
+            </div>
+            <div class="header-center">
+                <div class="newspaper-name">جريدة الطفولة</div>
+                <div class="sub-title">جريدة إلكترونية شاملة - جامعة القاهرة</div>
+            </div>
+            <div class="header-side">
+                رئيس التحرير<br>
+                <span>أ.د/ وكيل الكلية</span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="image/logoe.png" alt="شعار الكلية">
+                <span>جريدة الكلية</span>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="updateView('all')" class="active" id="btn-all">الرئيسية</a></li>
+                <li><a onclick="updateView('general')" id="btn-general">المقالات</a></li>
+                <li><a onclick="updateView('art')" id="btn-art">أخبار فنية</a></li>
+                <li><a onclick="updateView('sports')" id="btn-sports">أخبار رياضية</a></li>
+                <li><a onclick="updateView('science')" id="btn-science">أخبار علمية</a></li>
+                <li><a onclick="updateView('gallery')" id="btn-gallery">معرض الصور</a></li>
+                <li><a onclick="updateView('contact')" id="btn-contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <aside>
+            <div class="widget">
+                <h3><i class="fas fa-award"></i> شخصية الشهر</h3>
+                <div class="person-month">
+                    <img src="image/sports.jpg" alt="نور عادل" onerror="this.src='https://via.placeholder.com/200'">
+                    <h4>نور عادل أحمد</h4>
+                    <p style="color:var(--primary); font-weight:bold;">بطلة الكاراتيه</p>
+                    <p style="font-size:0.8rem; margin-top:5px;">الفرقة الثالثة - تربية خاصة<br>منتخب الجامعة</p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3><i class="fas fa-fire"></i> الأكثر قراءة</h3>
+                <ul style="list-style: none; font-size: 0.9rem;">
+                    <li style="margin-bottom: 10px; border-bottom:1px dashed #eee; padding-bottom:5px;">
+                        <a onclick="openArticle(3)" style="cursor:pointer; color:#555;">- تفاصيل العرض المسرحي "نداء رقم ٤"</a>
+                    </li>
+                    <li style="margin-bottom: 10px; border-bottom:1px dashed #eee; padding-bottom:5px;">
+                        <a onclick="openArticle(4)" style="cursor:pointer; color:#555;">- نتيجة مسابقة الوسائل التعليمية</a>
+                    </li>
+                    <li>
+                        <a onclick="openArticle(2)" style="cursor:pointer; color:#555;">- لماذا السفر حلم الطلاب؟</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <main>
+            <div id="grid-view">
+                <div class="section-title" id="page-title">
+                    <i class="fas fa-globe"></i> أحدث الموضوعات
+                </div>
+                <div class="cards-grid" id="cards-container"></div>
+            </div>
+
+            <div id="article-view">
+                <button onclick="backToGrid()" style="background:#eee; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; margin-bottom:15px;">
+                    <i class="fas fa-arrow-right"></i> عودة للرئيسية
+                </button>
+                <div id="article-content-placeholder"></div>
+            </div>
+
+            <div id="gallery-view">
+                <div class="section-title"><i class="fas fa-images"></i> معرض صور الكلية</div>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="image/hafl.jpg" alt="حفل التخرج"><div class="gallery-caption">حفل التخرج</div></div>
+                    <div class="gallery-item"><img src="image/fn1.jpg" alt="المسرح الجامعي"><div class="gallery-caption">المسرح الجامعي</div></div>
+                    <div class="gallery-item"><img src="image/anshta.jpg" alt="الأنشطة الطلابية"><div class="gallery-caption">الأنشطة الطلابية</div></div>
+                </div>
+            </div>
+
+            <div id="contact-view">
+                <div class="section-title"><i class="fas fa-envelope"></i> تواصل مع أسرة التحرير</div>
+                <p style="margin-bottom: 20px;">يسعدنا استقبال مقالاتكم، أخباركم، واستفساراتكم لنشرها في الجريدة.</p>
+                
+                <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
+                    <input type="text" name="name" placeholder="الاسم الثلاثي" required>
+                    <input type="email" name="email" placeholder="البريد الإلكتروني الجامعي" required>
+                    <input type="text" name="subject" placeholder="عنوان الرسالة" required>
+                    <textarea name="message" rows="5" placeholder="اكتب نص رسالتك هنا..." required></textarea>
+                    <button type="submit">إرسال الرسالة</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>جريدة الطفولة المبكرة</h3>
+            <p>منصة إعلامية تابعة لكلية التربية للطفولة المبكرة - جامعة القاهرة</p>
+            <div style="font-size: 1.5rem; margin-top: 15px;">
+                <i class="fab fa-facebook margin-right:10px;"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="dev-credit">
+                <p>جميع الحقوق محفوظة &copy; 2025</p>
+                <p>تطوير وتصميم: <span>داليا شاهين</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
